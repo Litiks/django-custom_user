@@ -32,7 +32,12 @@ class MyLoginView(LoginView):
                 # Validation failed.
                 if hasattr(settings,'ACCOUNT_LOGIN_BY_CODE_ENABLED'):
                     # Send them an email code
-                    flows.login_by_code.request_login_code(self.request, email)
+                    flows.login_by_code.LoginCodeVerificationProcess.initiate(
+                        request = self.request,
+                        user = user,
+                        email = email,
+                    )
+
                     # TODO:" set next here?"
                     return redirect(reverse("account_confirm_login_code"))
                 else:
